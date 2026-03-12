@@ -5,47 +5,42 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative py-12 transition-colors duration-500 bg-slate-50 dark:bg-[#0B0F1A] overflow-hidden">
-      
-      {/* Background Subtle Line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-slate-800 to-transparent" />
+    <footer className="relative py-12 transition-colors duration-500 bg-background overflow-hidden z-10 border-t border-border-subtle/50">
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
       <div className="container mx-auto px-6 max-w-5xl relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          
-          {/* Left Side: Name & Motto */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false }}
             className="text-center md:text-left"
           >
-            <h3 className="text-xl font-bold text-[#2d3752] dark:text-white tracking-tight">
-              Ye <span className="text-orange-500">Thiha</span>
-            </h3>
-            <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">
-              Crafting digital magic, one pixel at a time.
-            </p>
+            <p>© {currentYear} Ye <span className="text-accent-ghibli">Thiha.</span> All rights reserved.</p>
           </motion.div>
 
-          {/* Right Side: Copyright */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-sm text-slate-400 dark:text-slate-600 font-medium"
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false }}
+            transition={{ delay: 0.1 }}
+            className="text-sm text-text-muted font-medium flex flex-col items-center md:items-end"
           >
-            © {currentYear} Ye Thiha. All rights reserved.
+            <h3 className="text-2xl font-extrabold text-foreground tracking-tight">
+              Ye <span className="text-accent-ghibli">Thiha</span>
+            </h3>
+            <p className="text-[11px] mt-1.5 opacity-60 uppercase tracking-widest">
+              Built with Next.js 15 & Tailwind v4
+            </p>
           </motion.div>
 
         </div>
 
-        {/* Bottom Ghibli-esque Sparkle Decor */}
-        <div className="mt-8 flex justify-center gap-2">
-          <div className="w-1 h-1 rounded-full bg-orange-500/40" />
-          <div className="w-1 h-1 rounded-full bg-blue-500/40" />
-          <div className="w-1 h-1 rounded-full bg-orange-500/40" />
+        <div className="mt-12 flex justify-center items-center gap-3 opacity-80">
+          <div className="w-1.5 h-1.5 rounded-full bg-accent-ghibli/40" />
+          <div className="w-2.5 h-2.5 rounded-full bg-accent-ghibli shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-accent-ghibli/40" />
         </div>
       </div>
     </footer>
